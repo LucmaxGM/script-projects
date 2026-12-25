@@ -1,0 +1,76 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "OpenAPI definition", "version": "v0" },
+  "servers": [
+    { "url": "http://localhost:8080", "description": "Generated server url" }
+  ],
+  "tags": [
+    {
+      "name": "Materias",
+      "description": "Endpoimt que te devolverá una lista de materias elegidas aleatoriamente.  "
+    },
+    {
+      "name": "Saludos",
+      "description": "Endpoints para probar el funcionamiento de la API y Swagger"
+    }
+  ],
+  "paths": {
+    "/api/saludos": {
+      "get": {
+        "tags": ["Saludos"],
+        "summary": "Obtener saludo personalizado",
+        "description": "Devuelve un mensaje de bienvenida utilizando el nombre enviado por parámetro.",
+        "operationId": "saludar",
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "Estudiante" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Muestra generada y devuelta correctamente",
+            "content": { "*/*": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    "/api/materias/muestra": {
+      "get": {
+        "tags": ["Materias"],
+        "summary": "Obtener una muestra aleatoria",
+        "description": "Devuelve un array de elementos elegidos al azar sin repetir",
+        "operationId": "getMuestra",
+        "parameters": [
+          {
+            "name": "cantidadDeMaterias",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "format": "int32", "default": 3 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación devuelta con exito",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+          "400": {
+            "description": "Parametro de operación inválido",
+            "content": {
+              "*/*": {
+                "schema": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}
