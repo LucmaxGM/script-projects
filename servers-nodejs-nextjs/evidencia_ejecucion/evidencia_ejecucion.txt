@@ -1,0 +1,41 @@
+
+##Node.js
+-Tras abrir Powershell en la carpeta "tarea-nodejs-nextjs-Lucas-Blasco\nodejs"
+-Ejecute "node server.js", recibiendo el siguiente log:
+"Server running at http://localhost:3000", al igual que pude ver la pagina web funcionando correctamente.
+-Luego al realizar la operacion de ingresar mi nombre en el input statement, el segundo titulo de la pagina se actualizo automaticamente, justamente como habia configurado
+-Al dar click a mi nombre "Lucas Benjamin Blasco", el cual es un elemento <a>, este me redirigio a la pagina de inicio de sesion de linkedin, debido a que no puedo ingresar en este momento, no pude verificar si funcionaba tambien pero deberia hacerlo
+-Interesantemente, node.js no loggea informacion cada vez que recibe requests como si lo hace next.js, probablemente es porque no configure el archivo "server.js" para hacer console.log() cada vez que llegan requests, sino solo cuando se arma el servidor
+
+##Next.js
+-Estando en la carpeta "tarea-nodejs-nextjs-Lucas-Blasco\nextjs\my-app"
+-Realice el comando npm run dev
+-Observe este output de la consola: 
++++++++++++++++
+> my-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.57:3000
+✓ Ready in 630ms
+✓ Running next.config.ts took 51ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  ✓ agentFeedback
+
+ GET / 200 in 102ms (next.js: 70ms, application-code: 32ms)
+ ++++++++++++++++ (Ese get es probablemente porque ya estaba en la pagina y esta se recargo automaticamente)
+ Luego de entrar a la pagina, recibi este output en PowerShell:
+  GET / 200 in 15ms (next.js: 4ms, application-code: 11ms)
+Al igual que pude ver la pagina correctamente cargada
+
+-La pagina se puede usar con normalidad hasta que llega a presionar el boton negro que dice "Refrescar solicitudes", el cual realizara un pedido al servidor, el cual hara SSR (Server Side Rendering) y devolvera los elementos para que la UI (Front-End) los muestre.
+A su vez, podra ver el siguiente log:
+GET /api/generateSuggestions 200 in 32ms (next.js: 21ms, application-code: 12ms)
+
+Funcionamiento de la pagina:
+La pagina actua como una especie de block de personas, las cuales pueden agregarse a una lista especial y desde ahi puedes confirmar si son amigos.
+Puedes agregar personas mediante el elemento input al ingresar el nombre y presionar "Agregar"
+O tambien puedes agregarlos a travez del elemento verde donde se te daran sugerencias y puedem ser refrescadas, donde el servidor se encarga de generar personas y realizar la renderizacion por el usuario
